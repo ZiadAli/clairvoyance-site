@@ -7,7 +7,7 @@ function App() {
 
       <main className="hero">
         <h1 className="wordmark">clairvoyance</h1>
-        <p className="tagline">The future of human data is magnetic.</p>
+        <p className="tagline">The future of human data.</p>
         <p className="coming-soon">Coming soon.</p>
 
         <a href="mailto:ziad@clairvoyance.bio" className="contact-btn">
