@@ -1,0 +1,498 @@
+/* Inner pages scroll; the home page keeps App.css's fixed, non-scrolling layout untouched. */
+html.page-scroll,
+html.page-scroll body,
+html.page-scroll #root {
+  height: auto;
+  min-height: 100%;
+  overflow: visible;
+}
+
+/* ── Top-right nav (all pages) ── */
+.site-nav {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  gap: 2rem;
+  padding: 1.75rem clamp(1.25rem, 4vw, 3rem);
+}
+
+.nav-link {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: #ffffff;
+}
+
+.nav-link.is-active {
+  color: #ffffff;
+  border-bottom-color: #ffffff;
+}
+
+/* ── Inner pages (careers, job pages) ── */
+.page {
+  position: relative;
+  min-height: 100vh;
+}
+
+.page-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: clamp(7rem, 16vh, 10rem) clamp(1.25rem, 5vw, 2.5rem) 6rem;
+}
+
+.page-header {
+  margin-bottom: 3rem;
+}
+
+.page-title {
+  font-size: clamp(2.75rem, 7vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+/* ── Job list ── */
+.job-list {
+  list-style: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.job-list li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.job-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.75rem 0.5rem;
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.25s ease, padding 0.25s ease;
+}
+
+.job-row:hover,
+.job-row:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  padding-left: 1rem;
+  padding-right: 1rem;
+  outline: none;
+}
+
+.job-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.job-title {
+  font-size: clamp(1.5rem, 3.6vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.job-location {
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 0.02em;
+}
+
+.job-arrow {
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.4);
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.job-row:hover .job-arrow,
+.job-row:focus-visible .job-arrow {
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+/* ── Job page ── */
+.back-link {
+  display: inline-block;
+  margin-bottom: 2rem;
+  color: rgba(255, 255, 255, 0.55);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.back-link:hover {
+  color: #ffffff;
+}
+
+.job-page-title {
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+}
+
+.job-page-location {
+  margin-top: 0.75rem;
+  font-size: 1.05rem;
+}
+
+.job-meta {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.job-description {
+  font-size: 1.05rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 44rem;
+}
+
+.job-section + .job-section {
+  margin-top: 2.5rem;
+}
+
+.job-section p + p {
+  margin-top: 1rem;
+}
+
+.job-section h3 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 1.25rem 0 0.5rem;
+}
+
+.job-section h2 + h3 {
+  margin-top: 0;
+}
+
+.job-section h2 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 0.75rem;
+}
+
+.job-section ul {
+  padding-left: 1.2rem;
+}
+
+.job-section li + li {
+  margin-top: 0.4rem;
+}
+
+/* ── Application form (white card) ── */
+.apply {
+  margin-top: 4rem;
+  padding: clamp(1.75rem, 5vw, 3rem);
+  background: #ffffff;
+  color: #111111;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(20, 0, 50, 0.35);
+}
+
+.apply-heading {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.75rem;
+}
+
+.app-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1.25rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border: 0;
+  min-width: 0;
+}
+
+.field-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #222222;
+  padding: 0;
+}
+
+.field-hint {
+  font-weight: 400;
+  color: #8a8a8a;
+}
+
+.field input[type='text'],
+.field input[type='email'],
+.field select {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  color: #111111;
+  background: #f6f6f7;
+  border: 1px solid #dcdce0;
+  border-radius: 10px;
+  padding: 0.8rem 0.95rem;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #555 50%),
+    linear-gradient(135deg, #555 50%, transparent 50%);
+  background-position: calc(100% - 1.15rem) 55%, calc(100% - 0.8rem) 55%;
+  background-size: 0.35rem 0.35rem;
+  background-repeat: no-repeat;
+  padding-right: 2.25rem;
+}
+
+.field select:invalid {
+  color: #9a9a9a;
+}
+
+.field select option {
+  color: #111111;
+}
+
+.field input::placeholder {
+  color: #a5a5ab;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: #8b4fe0;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(139, 79, 224, 0.18);
+}
+
+.radio-row {
+  display: flex;
+  gap: 1.75rem;
+  margin-top: 0.4rem;
+}
+
+.radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.radio input {
+  accent-color: #7b3fd6;
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.file-input {
+  font: inherit;
+  font-size: 0.95rem;
+  color: #555555;
+  padding: 0.9rem;
+  border: 1px dashed #c9c9cf;
+  border-radius: 10px;
+  background: #fafafb;
+}
+
+.file-input::file-selector-button {
+  font: inherit;
+  font-size: 0.9rem;
+  color: #111111;
+  background: #ffffff;
+  border: 1px solid #cfcfd5;
+  border-radius: 50px;
+  padding: 0.45rem 1.1rem;
+  margin-right: 1rem;
+  cursor: pointer;
+}
+
+.file-input:focus-visible {
+  outline: none;
+  border-color: #8b4fe0;
+}
+
+.submit-btn {
+  align-self: flex-start;
+  margin-top: 0.5rem;
+  padding: 0.85rem 2.25rem;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #ffffff;
+  background: #111111;
+  border: 0;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.submit-btn:hover {
+  background: #2a1647;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(110, 50, 200, 0.3);
+}
+
+.submit-btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+  transform: none;
+}
+
+.form-error {
+  color: #c62828;
+  font-size: 0.95rem;
+}
+
+.form-success {
+  color: #444444;
+}
+
+.form-success-title {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #111111;
+  margin-bottom: 0.4rem;
+}
+
+/* ── Home page: Backed by ── */
+/* Pinned to the bottom, outside the layout flow, so the hero text stays exactly where it was. */
+.backers {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem 1.75rem;
+  padding: 0 1.5rem clamp(2rem, 6vh, 3.5rem);
+}
+
+.backers-label {
+  font-size: 0.95rem;
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.backers-logos {
+  display: flex;
+  align-items: center;
+  gap: 2.25rem;
+}
+
+.backer-logo {
+  width: auto;
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
+}
+
+.backer-fallback {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* ── White job pages ── */
+.site-nav-dark .nav-link {
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.site-nav-dark .nav-link:hover,
+.site-nav-dark .nav-link.is-active {
+  color: #111111;
+}
+
+.site-nav-dark .nav-link.is-active {
+  border-bottom-color: #111111;
+}
+
+.page-light {
+  background: #ffffff;
+  color: #111111;
+}
+
+.page-light .back-link {
+  color: #777777;
+}
+
+.page-light .back-link:hover {
+  color: #111111;
+}
+
+.page-light .job-location {
+  color: #555555;
+}
+
+.page-light .job-meta {
+  color: #8a8a8a;
+}
+
+.page-light .job-description {
+  color: #333333;
+}
+
+.page-light .job-section h2 {
+  color: #111111;
+}
+
+.page-light .job-section h3 {
+  color: #777777;
+}
+
+.page-light .apply {
+  margin-top: 4rem;
+  padding: 3rem 0 0;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+  border-top: 1px solid #e4e4e8;
+}
+
+/* Honeypot field: hidden from people, visible to bots */
+.hp {
+  position: absolute;
+  left: -9999px;
+}
+
+@media (max-width: 640px) {
+  .site-nav {
+    gap: 1.5rem;
+    padding-top: 1.25rem;
+  }
+
+  .field-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .job-row {
+    padding: 1.4rem 0.25rem;
+  }
+}

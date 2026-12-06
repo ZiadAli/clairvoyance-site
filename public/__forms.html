@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!--
+  Not a real page. Netlify scans this file at deploy time to register the "application"
+  form and its fields, and the careers page posts submissions here.
+  Keep the field names in sync with src/ApplicationForm.jsx.
+-->
+<html lang="en">
+  <head><meta charset="UTF-8" /><meta name="robots" content="noindex" /><title>Forms</title></head>
+  <body>
+    <form name="application" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden>
+      <input type="hidden" name="form-name" value="application" />
+      <input name="bot-field" />
+      <input name="position" />
+      <input name="name" />
+      <input type="email" name="email" />
+      <input name="title" />
+      <input name="company" />
+      <select name="degree"><option>Other</option></select>
+      <input name="school" />
+      <input type="radio" name="sponsorship" value="Yes" />
+      <input type="radio" name="sponsorship" value="No" />
+      <input type="file" name="resume" />
+      <input name="linkedin" />
+      <input name="github" />
+      <input name="scholar" />
+    </form>
+  </body>
+</html>
