@@ -381,6 +381,13 @@ html.page-scroll #root {
 }
 
 /* ── Home page: logo above the wordmark ── */
+/* Size the home screen to the visible screen height. On iPhones, 100vh (used in App.css) is the
+   height with Safari's toolbars hidden, which pushed the hero down behind "Backed by".
+   On desktop browsers dvh and vh are the same, so nothing changes there. */
+.landing {
+  height: 100dvh;
+}
+
 /* As large as the screen allows: up to 352px, capped by screen height so the hero never
    runs into the nav or "Backed by". */
 .landing {
@@ -411,7 +418,13 @@ html.page-scroll #root {
 
 @media (max-width: 600px) {
   .hero-logo {
-    width: min(12rem, 23vh);
+    width: min(12rem, 21vh);
+    width: min(12rem, 21dvh);
+  }
+
+  /* Centre the hero in the space between the nav and "Backed by", not the full screen */
+  .hero {
+    padding-bottom: 3rem;
   }
 }
 
