@@ -246,6 +246,7 @@ html.page-scroll #root {
 
 .field input[type='text'],
 .field input[type='email'],
+.field textarea,
 .field select {
   width: 100%;
   font: inherit;
@@ -281,6 +282,7 @@ html.page-scroll #root {
 }
 
 .field input:focus,
+.field textarea:focus,
 .field select:focus {
   outline: none;
   border-color: #8b4fe0;
@@ -418,6 +420,23 @@ html.page-scroll #root {
   font-weight: 600;
   letter-spacing: -0.01em;
   color: rgba(255, 255, 255, 0.9);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 8rem;
+  line-height: 1.5;
+}
+
+.word-count {
+  align-self: flex-end;
+  font-size: 0.85rem;
+  color: #8a8a8a;
+}
+
+.word-count.is-over {
+  color: #c62828;
+  font-weight: 500;
 }
 
 /* ── White job pages ── */

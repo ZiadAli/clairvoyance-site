@@ -8,7 +8,7 @@ const MAX_RESUME_MB = 5 // Netlify caps a whole submission at 8 MB
 
 const DEGREES = ['High school', "Associate's", "Bachelor's", "Master's", 'PhD', 'MD', 'MD/PhD', 'Other']
 
-export default function ApplicationForm({ position }) {
+export default function ApplicationForm({ position, questions = [] }) {
   const [status, setStatus] = useState('idle') // idle | submitting | success | error
   const [error, setError] = useState('')
 
@@ -91,6 +91,10 @@ export default function ApplicationForm({ position }) {
         <input type="file" name="resume" accept=".pdf,.doc,.docx" required className="file-input" />
       </label>
 
+      {questions.map((q) => (
+        <LongAnswer key={q.name} {...q} />
+      ))}
+
       <div className="field-grid">
         <Field label="LinkedIn" name="linkedin" optional placeholder="linkedin.com/in/…" inputMode="url" />
         <Field label="GitHub" name="github" optional placeholder="github.com/…" inputMode="url" />
@@ -113,6 +117,33 @@ function Field({ label, optional, type = 'text', ...inputProps }) {
         {label} {optional && <span className="field-hint">(optional)</span>}
       </span>
       <input type={type} {...inputProps} />
+    </label>
+  )
+}
+
+const countWords = (text) => (text.trim() ? text.trim().split(/\s+/).length : 0)
+
+function LongAnswer({ name, label, maxWords, required }) {
+  const [words, setWords] = useState(0)
+  const over = maxWords && words > maxWords
+
+  function handleInput(e) {
+    const n = countWords(e.target.value)
+    setWords(n)
+    e.target.setCustomValidity(maxWords && n > maxWords ? `Please keep your answer to ${maxWords} words or fewer.` : '')
+  }
+
+  return (
+    <label className="field field-full">
+      <span className="field-label">
+        {label} {!required && <span className="field-hint">(optional)</span>}
+      </span>
+      <textarea name={name} rows={6} required={required} onInput={handleInput} />
+      {maxWords && (
+        <span className={`word-count${over ? ' is-over' : ''}`} aria-live="polite">
+          {words} / {maxWords} words
+        </span>
+      )}
     </label>
   )
 }

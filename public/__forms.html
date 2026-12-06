@@ -2,7 +2,8 @@
 <!--
   Not a real page. Netlify scans this file at deploy time to register the "application"
   form and its fields, and the careers page posts submissions here.
-  Keep the field names in sync with src/ApplicationForm.jsx.
+  Keep the field names in sync with src/ApplicationForm.jsx and the role-specific
+  `questions` in src/jobs.js.
 -->
 <html lang="en">
   <head><meta charset="UTF-8" /><meta name="robots" content="noindex" /><title>Forms</title></head>
@@ -23,6 +24,7 @@
       <input name="linkedin" />
       <input name="github" />
       <input name="scholar" />
+      <textarea name="ml_project"></textarea>
     </form>
   </body>
 </html>

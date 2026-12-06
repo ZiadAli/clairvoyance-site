@@ -38,7 +38,7 @@ export default function JobPage({ job }) {
 
         <section className="apply" aria-labelledby="apply-heading">
           <h2 id="apply-heading" className="apply-heading">Apply</h2>
-          <ApplicationForm position={job.title} />
+          <ApplicationForm position={job.title} questions={job.questions} />
         </section>
       </main>
     </div>
