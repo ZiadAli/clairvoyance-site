@@ -10,7 +10,7 @@ import Backers from './Backers.jsx'
 
 // Set to true to show the Home / Careers links on the home page.
 // (They always show on the careers pages; /careers works either way.)
-const SHOW_NAV_ON_HOME = false
+const SHOW_NAV_ON_HOME = true
 
 function Landing() {
   return (
