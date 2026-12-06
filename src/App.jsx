@@ -18,11 +18,12 @@ function Landing() {
       <div className="bg" />
 
       <main className="hero">
+        <img className="hero-logo" src="/logo-white.svg" alt="" aria-hidden="true" />
         <h1 className="wordmark">clairvoyance</h1>
         <p className="tagline">The future of human data.</p>
         <p className="coming-soon">Coming soon.</p>
 
-        <a href="mailto:ziad@clairvoyance.bio" className="contact-btn">
+        <a href="mailto:admin@clairvoyance.bio" className="contact-btn">
           Get in touch
         </a>
       </main>

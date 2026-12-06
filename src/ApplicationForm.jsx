@@ -36,7 +36,7 @@ export default function ApplicationForm({ position, questions = [] }) {
       setError(
         import.meta.env.DEV
           ? 'Submissions only work on the deployed Netlify site, not in local development.'
-          : 'Something went wrong sending your application. Please try again, or email ziad@clairvoyance.bio.',
+          : 'Something went wrong sending your application. Please try again, or email admin@clairvoyance.bio.',
       )
     }
   }

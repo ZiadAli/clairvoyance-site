@@ -380,6 +380,56 @@ html.page-scroll #root {
   margin-bottom: 0.4rem;
 }
 
+/* ── Home page: logo above the wordmark ── */
+/* As large as the screen allows: up to 352px, capped by screen height so the hero never
+   runs into the nav or "Backed by". */
+.landing {
+  --logo-size: max(9rem, min(22rem, 26vw, 34vh, calc(100vh - 600px)));
+  --logo-gap: clamp(1rem, 3vh, 2rem);
+}
+
+.hero-logo {
+  width: var(--logo-size);
+  height: auto;
+  margin-bottom: var(--logo-gap);
+}
+
+/* Desktop: tighter logo gap, and shift the hero up so the "clairvoyance" wordmark sits at the
+   exact vertical centre of the screen. The shift is half of (logo + gap) minus the ~147px of
+   tagline / "Coming soon" / button below the wordmark. Phones and short screens are unaffected. */
+@media (min-width: 601px) and (min-height: 700px) {
+  .landing {
+    /* ~1.4x the wordmark's font size (the 1280x720 proportions), never taller than the space above */
+    --logo-size: min(calc(1.39 * min(clamp(4rem, 12vw, 9rem), 17.1vw)), calc(50vh - 10rem));
+    --logo-gap: 0.5rem;
+  }
+
+  .hero {
+    transform: translateY(calc((147px - var(--logo-size) - var(--logo-gap)) / 2));
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-logo {
+    width: min(12rem, 23vh);
+  }
+}
+
+/* Short screens (phones held sideways): smaller logo so the hero still fits above "Backed by" */
+@media (max-height: 500px) {
+  .hero-logo {
+    width: 2rem;
+    margin-bottom: 0.35rem;
+  }
+}
+
+/* Very short screens (phones held sideways): no room for the logo as well as the text */
+@media (max-height: 420px) {
+  .hero-logo {
+    display: none;
+  }
+}
+
 /* ── Home page: Backed by ── */
 /* Fixed to the bottom of the visible screen, outside the layout flow, so the hero text stays
    exactly where it was. "fixed" (not "absolute") keeps it above mobile Safari's bottom toolbar. */
