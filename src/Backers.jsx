@@ -11,7 +11,7 @@ const BACKERS = [
 function BackerLogo({ name, src, height }) {
   const [failed, setFailed] = useState(false)
   if (failed) return <span className="backer-fallback">{name}</span>
-  return <img className="backer-logo" src={src} alt={name} style={{ height }} onError={() => setFailed(true)} />
+  return <img className="backer-logo" src={src} alt={name} style={{ height: `calc(${height}px * var(--logo-scale, 1))` }} onError={() => setFailed(true)} />
 }
 
 export default function Backers() {

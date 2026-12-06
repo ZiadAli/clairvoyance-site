@@ -50,7 +50,8 @@ body {
 
 /* ── Wordmark ── */
 .wordmark {
-  font-size: clamp(4rem, 12vw, 9rem);
+  /* min(..., 17.1vw) only kicks in below ~375px wide, shrinking the wordmark so it never overflows */
+  font-size: min(clamp(4rem, 12vw, 9rem), 17.1vw);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1;

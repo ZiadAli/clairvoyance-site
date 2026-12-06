@@ -381,9 +381,10 @@ html.page-scroll #root {
 }
 
 /* ── Home page: Backed by ── */
-/* Pinned to the bottom, outside the layout flow, so the hero text stays exactly where it was. */
+/* Fixed to the bottom of the visible screen, outside the layout flow, so the hero text stays
+   exactly where it was. "fixed" (not "absolute") keeps it above mobile Safari's bottom toolbar. */
 .backers {
-  position: absolute;
+  position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
@@ -391,9 +392,8 @@ html.page-scroll #root {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
   gap: 1rem 1.75rem;
-  padding: 0 1.5rem clamp(2rem, 6vh, 3.5rem);
+  padding: 0 1.5rem calc(clamp(2rem, 6vh, 3.5rem) + env(safe-area-inset-bottom, 0px));
 }
 
 .backers-label {
@@ -413,6 +413,43 @@ html.page-scroll #root {
   width: auto;
   filter: brightness(0) invert(1);
   opacity: 0.9;
+}
+
+/* Phones: one consistent stacked layout — label above, logos centered below */
+@media (max-width: 600px) {
+  .backers {
+    --logo-scale: 0.8;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-bottom: calc(1.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .backers-label {
+    font-size: 0.85rem;
+  }
+
+  .backers-logos {
+    gap: 2rem;
+  }
+}
+
+/* Short screens (e.g. phones held sideways): smaller, single row, tucked to the bottom
+   so it never runs into the "Get in touch" button */
+@media (max-height: 500px) {
+  .backers {
+    --logo-scale: 0.7;
+    flex-direction: row;
+    gap: 1rem;
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .backers-label {
+    font-size: 0.8rem;
+  }
+
+  .backers-logos {
+    gap: 1.5rem;
+  }
 }
 
 .backer-fallback {
