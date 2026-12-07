@@ -51,7 +51,7 @@ export const jobs = [
           { h3: 'Required' },
           {
             ul: [
-              'Hands-on experience designing, implementing, and pretraining transformer or foundation model architectures from scratch.',
+              'Hands-on experience designing, implementing, and training transformer or foundation model architectures from scratch.',
               'Strong machine learning fundamentals, including deep learning, transfer learning, and optimization.',
               'Ability to independently develop, debug, and evaluate models, with strong Python skills and proficiency in modern deep learning frameworks.',
               'Experience building data processing and training pipelines.',
@@ -126,7 +126,7 @@ export const jobs = [
           { h3: 'Preferred' },
           {
             ul: [
-              'Experience building and pretraining foundation models from scratch.',
+              'Experience building and training foundation models from scratch.',
               'Experience with self-supervised learning and representation learning for time-series data.',
               'Experience modeling EEG, MEG, or other physiological signals.',
               'Experience handling noisy, multichannel data and adapting models across datasets, participants, or measurement systems.',
