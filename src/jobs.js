@@ -10,7 +10,7 @@ const ABOUT = {
   heading: 'About Clairvoyance',
   body: [
     'Clairvoyance is building wearable sensors to measure the human body’s magnetic fields.',
-    'Our breakthrough technology is bringing biomagnetism out of the lab and into the real world, giving people unprecedented insight into their real-time biological information. Our sensors will deliver richer data than any other non-invasive wearable modality, powering the next generation of AI-integrated consumer wearables, brain-computer interfaces, and medical devices.',
+    'Biomagnetic sensing is one of the world’s most powerful non-invasive modalities, routinely capturing richer information than electrical/optical/ultrasound sensing. It’s also the most challenging, currently requiring massive machines and magnetically-shielded rooms. Clairvoyance’s technology is bringing biomagnetic sensing out of the lab and onto a single, unshielded chip, to power the next generation of consumer wearables, BCIs, and medical devices.',
     'Clairvoyance was spun out of research at Stanford University and founded by a Stanford PhD and Stanford professor. We are venture-backed by General Catalyst and Pear VC and are developing patented technology at the intersection of magnetic sensing, semiconductor devices, and MEMS.',
   ],
 }
@@ -77,9 +77,17 @@ export const jobs = [
     slug: 'machine-learning-intern',
     title: 'Machine Learning Intern',
     location: 'South Bay Area',
-    // Extra questions shown on this role's application form, after the standard fields.
+    // Extra questions shown on this role's application form, right after the resume upload.
+    // type 'choice' = pick one option; otherwise a written answer (optionally with maxWords).
     // Each `name` must also be listed in public/__forms.html so Netlify stores it.
     questions: [
+      {
+        name: 'start_date',
+        label: 'When can you start?',
+        type: 'choice',
+        options: ['Winter 2027', 'Spring 2027', 'Summer 2027'],
+        required: true,
+      },
       {
         name: 'ml_project',
         label:

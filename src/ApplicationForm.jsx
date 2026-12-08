@@ -91,9 +91,9 @@ export default function ApplicationForm({ position, questions = [] }) {
         <input type="file" name="resume" accept=".pdf,.doc,.docx" required className="file-input" />
       </label>
 
-      {questions.map((q) => (
-        <LongAnswer key={q.name} {...q} />
-      ))}
+      {questions.map((q) =>
+        q.type === 'choice' ? <ChoiceQuestion key={q.name} {...q} /> : <LongAnswer key={q.name} {...q} />,
+      )}
 
       <div className="field-grid">
         <Field label="LinkedIn" name="linkedin" optional placeholder="linkedin.com/in/…" inputMode="url" />
@@ -145,5 +145,20 @@ function LongAnswer({ name, label, maxWords, required }) {
         </span>
       )}
     </label>
+  )
+}
+
+function ChoiceQuestion({ name, label, options, required }) {
+  return (
+    <fieldset className="field field-full">
+      <legend className="field-label">{label}</legend>
+      <div className="radio-row">
+        {options.map((opt, i) => (
+          <label key={opt} className="radio">
+            <input type="radio" name={name} value={opt} required={required && i === 0} /> {opt}
+          </label>
+        ))}
+      </div>
+    </fieldset>
   )
 }
